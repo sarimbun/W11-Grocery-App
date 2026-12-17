@@ -18,20 +18,19 @@ class GroceryScreen extends StatefulWidget {
 class _GroceryScreenState extends State<GroceryScreen> {
   void onCreateGrocery() {
     // TODO Task 1.3 : open the GroceryForm in a modal bottom sheet
+    // TODO Part 3 : get the created grocery,
+    //   add it using the grocery service and refresh the screen
     showModalBottomSheet(
       context: context, 
       isScrollControlled: true,
-      builder: (context) => GroceryForm(onCreated: onAddGrocery)
+      builder: (context) => GroceryForm(
+        onCreated: (newGrocery) {
+          setState(() {
+            widget.groceryService.addGrocery(newGrocery);
+          });
+        })
       );
   }
-
-    // TODO Part 3 : get the created grocery,
-    //   add it using the grocery service and refresh the screen
-    void onAddGrocery(Grocery newGrocery) {
-      setState(() {
-        widget.groceryService.addGrocery(newGrocery);
-      });
-    }
 
   // TODO Part 4 : create onRemoveGrocery(Grocery grocery)
   //   remove the grocery using the grocery service and refresh the screen
